@@ -1,0 +1,52 @@
+name: Compilar Windows EXE e Instalador
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Compilar ejecutable portable (.exe)
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name "EnglishMaster_A1_A2" `
+            --icon "assets\icon.ico" `
+            --add-data "app;app" `
+            main.py
+
+      - name: Compilar instalador Windows (Setup.exe con Inno Setup)
+        shell: cmd
+        run: |
+          if exist "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" (
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+          ) else (
+            choco install innosetup -y
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+          )
+
+      - name: Subir EnglishMaster_A1_A2.exe (Portable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnglishMaster_A1_A2_Portable_EXE
+          path: dist/EnglishMaster_A1_A2.exe
+
+      - name: Subir EnglishMaster_A1_A2_Setup.exe (Instalador)
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnglishMaster_A1_A2_Instalador_Windows
+          path: release/EnglishMaster_A1_A2_Setup.exe

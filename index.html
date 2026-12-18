@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Master Academy — Curso Completo A1 a A2</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">A1→A2</div>
+        <div>
+          <div class="brand-title">English Master</div>
+          <div class="brand-sub">Academia Universitaria</div>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-section-label">Principal</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ico">🏠</span><span>Panel Principal</span>
+        </button>
+        <button class="nav-item" data-view="placement">
+          <span class="nav-ico">🧭</span><span>Examen Diagnóstico</span>
+        </button>
+
+        <div class="nav-section-label">Nivel A1 — Breakthrough</div>
+        <div id="nav-a1"></div>
+
+        <div class="nav-section-label">Nivel A2 — Waystage</div>
+        <div id="nav-a2"></div>
+
+        <div class="nav-section-label">Laboratorios y Certificación</div>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-ico">🗂️</span><span>Flashcards (144)</span>
+        </button>
+        <button class="nav-item" data-view="phonetics">
+          <span class="nav-ico">🎙️</span><span>Laboratorio IPA</span>
+        </button>
+        <button class="nav-item" data-view="verbs">
+          <span class="nav-ico">⚡</span><span>Verbos Irregulares (65)</span>
+        </button>
+        <button class="nav-item" data-view="final-exam">
+          <span class="nav-ico">🎓</span><span>Examen Final A2 Key</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress-label">
+          <span>Progreso Total</span>
+          <strong id="sidebar-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-bar" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menu-toggle" title="Menú">☰</button>
+          <div class="topbar-breadcrumb" id="topbar-title">Panel Principal</div>
+        </div>
+        <div class="topbar-right">
+          <div class="pill" title="Acento de audio nativo">
+            <span>🔊</span>
+            <select id="accent-select" aria-label="Acento">
+              <option value="en-US">EE. UU. (US)</option>
+              <option value="en-GB">Reino Unido (UK)</option>
+            </select>
+          </div>
+          <div class="pill" title="Velocidad de pronunciación">
+            <span>⏱️</span>
+            <select id="rate-select" aria-label="Velocidad">
+              <option value="0.95">Normal</option>
+              <option value="0.72">Lento (Estudio)</option>
+            </select>
+          </div>
+          <div class="pill xp-pill" title="Puntos de experiencia ganados">
+            <span>⭐</span><strong id="xp-display">0 XP</strong>
+          </div>
+          <button class="icon-btn" id="theme-toggle" title="Cambiar tema claro/oscuro">🌙</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="curriculum_a1.js"></script>
+  <script src="curriculum_a2.js"></script>
+  <script src="extras_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
